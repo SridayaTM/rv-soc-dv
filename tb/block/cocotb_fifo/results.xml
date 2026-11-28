@@ -1,0 +1,14 @@
+<?xml version='1.0' encoding='utf-8'?>
+<testsuites name="cocotb tests"><testsuite name="test_fifo" errors="0" failures="2" skipped="0" tests="2" time="0.215" timestamp="2026-11-28T09:58:44.355537+00:00" hostname="SridayaTM-W11"><testcase classname="test_fifo" name="fifo_random" time="0.213"><failure message="1572 mismatches, first: pre: empty flag wrong (model count=0)&#10;assert not ['pre: empty flag wrong (model count=0)', 'pre: empty flag wrong (model count=1)', 'pre: empty flag wrong (model count=1)', 'pre: count=1 expected=0', 'pre: count=1 expected=0', 'pre: count=1 expected=0', ...]" type="AssertionError">Traceback (most recent call last):
+  File "/home/sridaya/rv-soc-dv/tb/block/cocotb_fifo/test_fifo.py", line 109, in fifo_random
+    assert not errors, f"{len(errors)} mismatches, first: {errors[0]}"
+AssertionError: 1572 mismatches, first: pre: empty flag wrong (model count=0)
+assert not ['pre: empty flag wrong (model count=0)', 'pre: empty flag wrong (model count=1)', 'pre: empty flag wrong (model count=1)', 'pre: count=1 expected=0', 'pre: count=1 expected=0', 'pre: count=1 expected=0', ...]
+</failure><properties><property name="cocotb" value="True" /><property name="random_seed" value="1795859924" /><property name="file" value="/home/sridaya/rv-soc-dv/tb/block/cocotb_fifo/test_fifo.py" /><property name="line" value="72" /><property name="sim_time_unit" value="ns" /><property name="sim_time_start" value="0.0" /><property name="sim_time_stop" value="15025.0" /><property name="sim_time_duration" value="15025.0" /><property name="sim_time_ratio" value="70453.632488048" /></properties><system-err>Test failed with COCOTB_RANDOM_SEED=1795859924
+</system-err></testcase><testcase classname="test_fifo" name="fifo_reset_midflight" time="0.002"><failure message="FIFO not empty after reset&#10;assert False" type="AssertionError">Traceback (most recent call last):
+  File "/home/sridaya/rv-soc-dv/tb/block/cocotb_fifo/test_fifo.py", line 131, in fifo_reset_midflight
+    assert ok, "FIFO not empty after reset"
+AssertionError: FIFO not empty after reset
+assert False
+</failure><properties><property name="cocotb" value="True" /><property name="random_seed" value="1795859924" /><property name="file" value="/home/sridaya/rv-soc-dv/tb/block/cocotb_fifo/test_fifo.py" /><property name="line" value="113" /><property name="sim_time_unit" value="ns" /><property name="sim_time_start" value="15025.001" /><property name="sim_time_stop" value="15150.001" /><property name="sim_time_duration" value="125.0" /><property name="sim_time_ratio" value="76233.96877716301" /></properties><system-err>Test failed with COCOTB_RANDOM_SEED=1795859924
+</system-err></testcase></testsuite></testsuites>

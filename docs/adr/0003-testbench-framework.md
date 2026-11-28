@@ -1,6 +1,6 @@
 # ADR-0003: Testbench framework for block-level verification
 
-**Status:** Proposed (confirm with a feasibility test in Week 1)
+**Status:** Accepted (feasibility confirmed: cocotb + system Icarus, random seeds, scoreboard, 8/8 coverage bins; see tb/block/cocotb_fifo)
 
 ## Context
 Block-level tests need constrained-random stimulus, a reference model, a scoreboard and functional coverage. Full UVM requires a commercial simulator. Verilator's SystemVerilog class and coverage support is partial.
@@ -20,3 +20,6 @@ Run the FIFO through a cocotb test with the OSS CAD Suite simulator and confirm 
 ## Alternatives considered
 - SystemVerilog with Verilator only: weaker random and coverage support.
 - UVM on a commercial simulator: not reproducible with open tools.
+
+## Outcome
+Feasibility test passed. One issue found: the OSS CAD Suite's `vvp` wrapper sets `PYTHONHOME` to its bundled Python, which breaks cocotb loaded from a venv. Workaround: run cocotb against the system Icarus Verilog (`ICARUS_BIN_DIR=/usr/bin`). The rest of the flow keeps using the OSS CAD Suite tools. The Docker image will make this split explicit.
