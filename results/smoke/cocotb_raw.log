@@ -1,0 +1,40 @@
+make[1]: Entering directory '/home/sridaya/rv-soc-dv/tb/block/cocotb_fifo'
+rm -f results.xml
+mkdir -p sim_build
+/usr/bin/iverilog -o sim_build/sim.vvp -s sync_fifo -g2012 -f sim_build/cmds.f  /home/sridaya/rv-soc-dv/tb/block/cocotb_fifo/../../../rtl/uart/sync_fifo.v
+rm -f results.xml
+COCOTB_TEST_MODULES=test_fifo COCOTB_TESTCASE=  COCOTB_TOPLEVEL=sync_fifo TOPLEVEL_LANG=verilog       \
+	 /usr/bin/vvp -m /home/sridaya/rv-soc-dv/.venv/lib/python3.12/site-packages/cocotb/libs/libcocotbvpi_icarus.so   sim_build/sim.vvp   
+     -.--ns INFO     gpi                                ../gpi/GpiCommon.cpp:242  in gpi_load_users                  Loaded entry library: '/usr/lib/x86_64-linux-gnu/libpython3.12.so.1.0'
+     -.--ns INFO     gpi                                ../gpi/GpiCommon.cpp:233  in gpi_load_users                  Running entry func 'initialize' from loaded library '/home/sridaya/rv-soc-dv/.venv/lib/python3.12/site-packages/cocotb/simulator.cpython-312-x86_64-linux-gnu.so'
+     -.--ns INFO     pygpi                              ..ib/pygpi/embed.cpp:114  in initialize                      Using Python 3.12.12 interpreter at /home/sridaya/rv-soc-dv/.venv/bin/python3
+     -.--ns INFO     gpi                                ../gpi/GpiCommon.cpp:74   in gpi_print_registered_impl       GPI: VPI support registered
+     0.00ns INFO     cocotb.initialize                  Seeding Python random module with 1795860277
+     0.00ns INFO     cocotb.initialize                  Initialized cocotb v2.1.0 from /home/sridaya/rv-soc-dv/.venv/lib/python3.12/site-packages/cocotb
+     0.00ns INFO     cocotb.initialize                  Running on Icarus Verilog version 12.0 (stable)
+     0.00ns INFO     cocotb.regression                  Running tests
+     0.00ns INFO     cocotb.regression                  running test_fifo.fifo_random (1/2)
+                                                            FIFO-004: ordering under constrained-random traffic, with coverage.
+  cover empty              hits=484
+  cover low(1-4)           hits=167
+  cover mid(5-11)          hits=71
+  cover high(12-15)        hits=271
+  cover full               hits=507
+  cover write_when_full    hits=435
+  cover read_when_empty    hits=426
+  cover simul_rw           hits=192
+  functional coverage: 8/8 bins (100%)
+RESULT: PASS fifo_random seed=1 errors=0 cov_closed=True
+ 15025.00ns INFO     cocotb.regression                  test_fifo.fifo_random passed
+ 15025.00ns INFO     cocotb.regression                  running test_fifo.fifo_reset_midflight (2/2)
+                                                            FIFO-005: reset in the middle of traffic returns the FIFO to empty.
+RESULT: PASS fifo_reset_midflight seed=1
+ 15150.00ns INFO     cocotb.regression                  test_fifo.fifo_reset_midflight passed
+ 15150.00ns INFO     cocotb.regression                  ****************************************************************************************
+                                                        ** TEST                            STATUS  SIM TIME (ns)  REAL TIME (s)  RATIO (ns/s) **
+                                                        ****************************************************************************************
+                                                        ** test_fifo.fifo_random            PASS       15025.00           0.20      74787.82  **
+                                                        ** test_fifo.fifo_reset_midflight   PASS         125.00           0.00      84687.31  **
+                                                        ****************************************************************************************
+                                                        ** TESTS=2 PASS=2 FAIL=0 SKIP=0                15150.00           0.20      74414.93  **
+                                                        ****************************************************************************************
