@@ -1,0 +1,30 @@
+req_id,layer,requirement,method,test_or_property,coverage_item,status
+FIFO-001,L3,Count never exceeds depth and full/empty flags always match count,Formal,fifo.sby (prove),n/a (proved),PASS
+FIFO-002,L3,Write when full is ignored and does not change count,Formal,fifo.sby (prove),n/a (proved),PASS
+FIFO-003,L3,Read when empty is ignored and does not change count,Formal,fifo.sby (prove),n/a (proved),PASS
+FIFO-004,L2,Data leaves the FIFO in the order it entered,Directed + Random,fifo_basic (directed done; random TODO),cp_fill_level,PARTIAL
+FIFO-005,L2,Reset returns FIFO to empty with count 0,Directed,fifo_reset,cp_reset,TODO
+UART-001,L2,TX sends a correct 8N1 frame at the programmed baud,Directed + Random,uart_tx_basic; uart_tx_rand,cp_baud x cp_data,TODO
+UART-002,L2,RX samples each bit at its centre using 16x oversampling,Directed,uart_rx_jitter,cp_sample_phase,TODO
+UART-003,L2,RX receives correctly within a defined baud mismatch tolerance (value TBD),Random,uart_rx_baud_err,cp_baud_err,TODO
+UART-004,L2,Framing error flagged when stop bit is 0,Directed,uart_frame_err,cp_frame_err,TODO
+UART-005,L2,Overrun flagged when a byte arrives with RX FIFO full,Directed,uart_overrun,cp_overrun,TODO
+UART-006,L2,Loopback mode returns transmitted data on RX,Random,uart_loopback_rand,cp_loopback,TODO
+UART-007,L2,Write to TXDATA while TX FIFO full is ignored,Directed,uart_tx_full,cp_tx_full,TODO
+UART-008,L1,RX input passes through a 2-flop synchronizer,Review + Lint,rtl review checklist,n/a,TODO
+UART-009,L3,IRQ_STAT bits are write-1-to-clear,Directed + Formal,uart_irq_w1c,cp_irq_stat,TODO
+UART-010,L2,IRQ asserts for TX_EMPTY / RX_READY / ERROR only when enabled in IRQ_EN,Directed,uart_irq_enable,cp_irq_paths,TODO
+UART-011,L2,All registers return documented reset values,Directed,uart_reg_reset,cp_reg_access,TODO
+UART-012,L2,BAUDDIV change applies at the next frame without corrupting an in-flight frame,Directed,uart_baud_change,cp_baud_change,TODO
+APB-001,L3,PENABLE is only asserted in the cycle after PSEL setup,Formal,apb_protocol.sby,n/a (proved),TODO
+APB-002,L2,Access to an unmapped address has no side effects,Directed,apb_bad_addr,cp_addr_region,TODO
+APB-003,L2,Read data is stable for the whole access phase,Formal + Directed,apb_rdata_stable,cp_apb_access,TODO
+SOC-001,L4,Firmware prints the expected banner over UART,Directed,fw_hello,cp_fw_tests,TODO
+SOC-002,L4,RV32I ISA tests pass,Compliance,riscv-tests rv32ui,pass count,TODO
+SOC-003,L4,Timer interrupt is taken and cleared correctly,Directed,fw_timer_irq,cp_irq_paths,TODO
+SOC-004,L4,GPIO outputs and inputs behave per register map,Directed,fw_gpio,cp_gpio,TODO
+SOC-005,L4,Retired instructions match the golden ISS with no divergence,Co-sim,cosim_*,instructions compared,TODO
+FLOW-001,L5,Any failing job is reproducible from its stored seed and config,Process,make replay self-test,n/a,TODO
+FLOW-002,L5,Every test prints exactly one RESULT line in the log contract format,Process,parser fixtures,n/a,TODO
+FLOW-003,L6,Failure signatures are identical across different seeds and timestamps,Process,triage fixtures,n/a,TODO
+FLOW-004,L7,CI fails when area or timing degrade beyond thresholds,Process,ppa gate self-test,n/a,TODO
