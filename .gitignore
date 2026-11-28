@@ -11,3 +11,4 @@ sim_build/
 results.xml
 __pycache__/
 *.pyc
+results/smoke/

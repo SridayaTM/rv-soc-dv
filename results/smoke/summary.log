@@ -1,4 +1,0 @@
-RESULT: PASS lint_fifo seed=1 time=0s
-RESULT: PASS sim_fifo seed=1 time=0s
-RESULT: PASS formal_fifo seed=1 time=1s
-RESULT: PASS cocotb_fifo seed=1 time=3s
