@@ -2,3 +2,4 @@
 fifo_bmc/
 fifo_prove/
 cov_ann/
+tb/formal/fifo/
