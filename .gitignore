@@ -3,3 +3,7 @@ fifo_bmc/
 fifo_prove/
 cov_ann/
 tb/formal/fifo/
+sim_build/
+results.xml
+__pycache__/
+*.pyc
