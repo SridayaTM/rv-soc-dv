@@ -1,1 +1,4 @@
 .venv/
+fifo_bmc/
+fifo_prove/
+cov_ann/

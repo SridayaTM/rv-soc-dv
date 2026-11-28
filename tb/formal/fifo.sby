@@ -1,0 +1,18 @@
+[tasks]
+bmc
+prove
+
+[options]
+bmc: mode bmc
+prove: mode prove
+depth 20
+
+[engines]
+smtbmc yices
+
+[script]
+read_verilog -formal sync_fifo.v
+prep -top sync_fifo
+
+[files]
+../../rtl/uart/sync_fifo.v
