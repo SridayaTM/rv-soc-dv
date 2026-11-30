@@ -4,7 +4,7 @@ FIFO-002,L3,Write when full is ignored and does not change count,Formal,fifo.sby
 FIFO-003,L3,Read when empty is ignored and does not change count,Formal,fifo.sby (prove),n/a (proved),PASS
 FIFO-004,L2,Data leaves the FIFO in the order it entered,Directed + Random,fifo_basic (directed done; random TODO),cp_fill_level,PARTIAL
 FIFO-005,L2,Reset returns FIFO to empty with count 0,Directed,fifo_reset,cp_reset,TODO
-UART-001,L2,TX sends a correct 8N1 frame at the programmed baud,Directed + Random,uart_tx_basic; uart_tx_rand,cp_baud x cp_data,TODO
+UART-001,L2,TX sends a correct 8N1 frame at the programmed baud,Directed + Random,uart_tx_basic (directed, div 1/2/3); uart_tx_rand TODO,cp_baud x cp_data,PARTIAL
 UART-002,L2,RX samples each bit at its centre using 16x oversampling,Directed,uart_rx_jitter,cp_sample_phase,TODO
 UART-003,L2,RX receives correctly within a defined baud mismatch tolerance (value TBD),Random,uart_rx_baud_err,cp_baud_err,TODO
 UART-004,L2,Framing error flagged when stop bit is 0,Directed,uart_frame_err,cp_frame_err,TODO
@@ -28,3 +28,6 @@ FLOW-001,L5,Any failing job is reproducible from its stored seed and config,Proc
 FLOW-002,L5,Every test prints exactly one RESULT line in the log contract format,Process,parser fixtures,n/a,TODO
 FLOW-003,L6,Failure signatures are identical across different seeds and timestamps,Process,triage fixtures,n/a,TODO
 FLOW-004,L7,CI fails when area or timing degrade beyond thresholds,Process,ppa gate self-test,n/a,TODO
+UART-013,L2,Baud tick period equals the divider and no ticks occur while disabled,Directed,baud_gen_tb,n/a,PASS
+UART-014,L3,TX line idles high and the start bit is low (proved),Formal,uart_tx.sby (prove),n/a (proved),PASS
+UART-015,L2,Back-to-back TX frames are exactly 10 bit-times apart with no gap,Directed,uart_tx_tb (div 1/2/3),n/a,PASS

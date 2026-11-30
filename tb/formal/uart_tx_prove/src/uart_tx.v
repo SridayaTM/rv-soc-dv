@@ -57,7 +57,7 @@ module uart_tx (
                 DATA: begin
                     if (os == 4'd15) begin
                         os <= 4'd0;
-                        if (bit_idx == 3'd7) begin
+                        if (bit_idx == 3'd6) begin
                             state <= STOP;
                             txd   <= 1'b1;
                         end else begin

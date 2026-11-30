@@ -114,7 +114,7 @@
 (define-fun |uart_tx#35| ((state |uart_tx_s|)) Bool (or  (|uart_tx#33| state) false  (|uart_tx#34| state) false)) ; $uart_tx.v:93$logic_or$42_Y
 ; yosys-smt2-assert 3 _witness_.check_uart_tx_v_93_assert_39 uart_tx.v:93.9-93.39
 (define-fun |uart_tx_a 3| ((state |uart_tx_s|)) Bool (or (|uart_tx#35| state) (not (= ((_ extract 0 0) (|uart_tx#27| state)) #b1)))) ; _witness_.check_uart_tx_v_93_assert_39
-(define-fun |uart_tx#36| ((state |uart_tx_s|)) Bool (= (|uart_tx#0| state) #b111)) ; $procmux$125_CMP
+(define-fun |uart_tx#36| ((state |uart_tx_s|)) Bool (= (|uart_tx#0| state) #b110)) ; $procmux$125_CMP
 (define-fun |uart_tx#37| ((state |uart_tx_s|)) (_ BitVec 1) (ite (|uart_tx#36| state) #b1 ((_ extract 1 1) (|uart_tx#20| state)))) ; $procmux$145_Y
 (define-fun |uart_tx#38| ((state |uart_tx_s|)) (_ BitVec 1) (ite (|uart_tx#12| state) (|uart_tx#37| state) (|uart_tx#21| state))) ; $procmux$147_Y
 (define-fun |uart_tx#39| ((state |uart_tx_s|)) (_ BitVec 1) (ite (|uart_tx#12| state) ((_ extract 0 0) (|uart_tx#20| state)) (|uart_tx#21| state))) ; $procmux$152_Y

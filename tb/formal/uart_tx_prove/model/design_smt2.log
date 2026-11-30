@@ -62,6 +62,6 @@ Module uart_tx directly or indirectly contains formal properties -> setting "kee
 6.2. Executing DEMUXMAP pass.
 Creating SMT-LIBv2 representation of module uart_tx.
 
-End of script. Logfile hash: cac52f8b4d, time: 0.01s, user: 0.01s, system: 0.01s, MEM: 17.00 MB peak
+End of script. Logfile hash: cac52f8b4d, time: 0.00s, user: 0.00s, system: 0.02s, MEM: 17.00 MB peak
 Yosys 0.71+140 (git sha1 0aea618d4, Release, Clang /usr/bin/clang++ 21.1.8)
-Time spent: 51% 2x write_smt2 (0 sec), 28% 2x read_rtlil (0 sec), ...
+Time spent: 60% 2x write_smt2 (0 sec), 23% 2x read_rtlil (0 sec), ...

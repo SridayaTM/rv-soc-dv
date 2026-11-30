@@ -496,7 +496,7 @@ module $pub@1055  # \uart_tx
     parameter \A_WIDTH 3
     parameter \A_SIGNED 0
     connect \Y $priv@1188  # \Y $procmux$125_CMP
-    connect \B 3'111
+    connect \B 3'110
     connect \A $pub@1066  # \A \bit_idx
   end
   attribute \src "uart_tx.v:28.23-28.70"

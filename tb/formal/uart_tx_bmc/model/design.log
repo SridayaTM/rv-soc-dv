@@ -286,6 +286,6 @@ Module uart_tx directly or indirectly contains formal properties -> setting "kee
 5. Executing RTLIL backend.
 Output filename: ../model/design.il
 
-End of script. Logfile hash: 8f4d5b92ed, time: 0.03s, user: 0.02s, system: 0.03s, MEM: 19.00 MB peak
+End of script. Logfile hash: 8f4d5b92ed, time: 0.03s, user: 0.03s, system: 0.03s, MEM: 18.88 MB peak
 Yosys 0.71+140 (git sha1 0aea618d4, Release, Clang /usr/bin/clang++ 21.1.8)
-Time spent: 26% 2x read_verilog (0 sec), 17% 6x opt_clean (0 sec), ...
+Time spent: 24% 2x read_verilog (0 sec), 16% 6x opt_clean (0 sec), ...
