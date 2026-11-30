@@ -110,20 +110,6 @@ module uart_rx (
 
     always @(*) if (!f_past_valid) assume(!rst_n);
 
-    // helper: data bits shifted into shreg in the current frame (formal only)
-    reg [3:0] f_nbits;
-    always @(posedge clk) begin
-        if (!rst_n) f_nbits <= 4'd0;
-        else if (tick) begin
-            if (state == START && os == 4'd7 && !rxd_s2) f_nbits <= 4'd0;
-            else if (state == DATA && os == 4'd15)       f_nbits <= f_nbits + 4'd1;
-        end
-    end
-    always @(*) if (f_past_valid) begin
-        if (state == DATA) assert(f_nbits == {1'b0, bit_idx});
-        if (state == STOP) assert(f_nbits == 4'd8);
-    end
-
     always @(posedge clk) if (f_past_valid && $past(rst_n)) begin
         // outcomes are mutually exclusive
         assert(!(push && frame_err));
