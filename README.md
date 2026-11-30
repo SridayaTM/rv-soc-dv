@@ -134,4 +134,4 @@ Every requirement in `docs/vplan.csv` has an ID, a verification method and a sta
 ## Author
 
 **Sridaya TM**, B.S. Electronic Systems, VLSI and embedded focus.
-[GitHub](https://github.com/SridayaTM) | add your LinkedIn or email here
+[GitHub](https://github.com/SridayaTM) | [LinkedIn] (www.linkedin.com/in/sridaya-t-m-013566370) | [e-mail] (sridayamk@gmail.com)
