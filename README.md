@@ -198,4 +198,4 @@ cocotb failed on startup with `failed to get the Python codec of the filesystem 
 ## Author
 
 **Sridaya TM**, B.S. Electronic Systems, VLSI and embedded systems.
-[GitHub](https://github.com/SridayaTM) | [LinkedIn]({{LINKEDIN_URL}}) | {{EMAIL}}
+[GitHub](https://github.com/SridayaTM) | [LinkedIn]({{LINKEDIN_URL}}) | {{sridayamk@gmail.com}}
