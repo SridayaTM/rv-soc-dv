@@ -31,3 +31,4 @@ FLOW-004,L7,CI fails when area or timing degrade beyond thresholds,Process,ppa g
 UART-013,L2,Baud tick period equals the divider and no ticks occur while disabled,Directed,baud_gen_tb,n/a,PASS
 UART-014,L3,TX line idles high and the start bit is low (proved),Formal,uart_tx.sby (prove),n/a (proved),PASS
 UART-015,L2,Back-to-back TX frames are exactly 10 bit-times apart with no gap,Directed,uart_tx_tb (div 1/2/3),n/a,PASS
+UART-019,L3,TX and RX frames carry exactly 8 data bits (formal frame-length counter),Formal,uart_tx.sby; uart_rx.sby (prove),n/a (proved),PASS
