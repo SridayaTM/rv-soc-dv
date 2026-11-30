@@ -9,15 +9,15 @@ UART-002,L2,RX samples each bit at its centre using 16x oversampling,Directed,ua
 UART-003,L2,RX receives correctly within a defined baud mismatch tolerance (value TBD),Random,uart_rx_baud_err,cp_baud_err,TODO
 UART-004,L2,Framing error flagged when stop bit is 0,Directed,uart_rx_tb (div 1/2/3),cp_frame_err,PASS
 UART-005,L2,Overrun flagged when a byte arrives with RX FIFO full,Directed,uart_rx_tb (div 1/2/3),cp_overrun,PASS
-UART-006,L2,Loopback mode returns transmitted data on RX,Random,uart_loopback_rand,cp_loopback,TODO
-UART-007,L2,Write to TXDATA while TX FIFO full is ignored,Directed,uart_tx_full,cp_tx_full,TODO
+UART-006,L2,Loopback mode returns transmitted data on RX,Random,uart_loopback_rand,cp_loopback,PARTIAL
+UART-007,L2,Write to TXDATA while TX FIFO full is ignored,Directed,uart_apb_tb T3,cp_tx_full,PASS
 UART-008,L1,RX input passes through a 2-flop synchronizer,Review + Lint,rtl review checklist,n/a,TODO
-UART-009,L3,IRQ_STAT bits are write-1-to-clear,Directed + Formal,uart_irq_w1c,cp_irq_stat,TODO
-UART-010,L2,IRQ asserts for TX_EMPTY / RX_READY / ERROR only when enabled in IRQ_EN,Directed,uart_irq_enable,cp_irq_paths,TODO
-UART-011,L2,All registers return documented reset values,Directed,uart_reg_reset,cp_reg_access,TODO
+UART-009,L3,IRQ_STAT bits are write-1-to-clear,Directed + Formal,uart_irq_w1c,cp_irq_stat,PARTIAL
+UART-010,L2,IRQ asserts for TX_EMPTY / RX_READY / ERROR only when enabled in IRQ_EN,Directed,uart_irq_enable,cp_irq_paths,PARTIAL
+UART-011,L2,All registers return documented reset values,Directed,uart_apb_tb T0,cp_reg_access,PASS
 UART-012,L2,BAUDDIV change applies at the next frame without corrupting an in-flight frame,Directed,uart_baud_change,cp_baud_change,TODO
 APB-001,L3,PENABLE is only asserted in the cycle after PSEL setup,Formal,apb_protocol.sby,n/a (proved),TODO
-APB-002,L2,Access to an unmapped address has no side effects,Directed,apb_bad_addr,cp_addr_region,TODO
+APB-002,L2,Access to an unmapped address has no side effects,Directed,uart_apb_tb T5,cp_addr_region,PASS
 APB-003,L2,Read data is stable for the whole access phase,Formal + Directed,apb_rdata_stable,cp_apb_access,TODO
 SOC-001,L4,Firmware prints the expected banner over UART,Directed,fw_hello,cp_fw_tests,TODO
 SOC-002,L4,RV32I ISA tests pass,Compliance,riscv-tests rv32ui,pass count,TODO
