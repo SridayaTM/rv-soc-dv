@@ -92,5 +92,16 @@ module uart_tx (
         assert((state != IDLE && state != STOP) || txd);
         assert(state != START || !txd);
     end
+    // Frame-length helper: counts the data bits handled in the current frame.
+    reg [3:0] f_nbits;
+    always @(posedge clk) begin
+        if (!rst_n || state == IDLE || state == START) f_nbits <= 4'd0;
+        else if (state == DATA && tick && os == 4'd15) f_nbits <= f_nbits + 4'd1;
+    end
+    always @(*) if (f_past_valid) begin
+        // a frame carries exactly 8 data bits
+        assert(state != DATA || f_nbits == {1'b0, bit_idx});
+        assert(state != STOP || f_nbits == 4'd8);
+    end
 `endif
 endmodule
