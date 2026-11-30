@@ -62,5 +62,15 @@ done
 
 run formal_rx   bash -c "cd '$ROOT/tb/formal' && sby -f uart_rx.sby"
 
+# ---- UART: APB register block ----
+run lint_apb    verilator --lint-only -Wall --top-module uart_apb \
+                "$ROOT/rtl/uart/sync_fifo.v" "$ROOT/rtl/uart/baud_gen.v" "$ROOT/rtl/uart/uart_tx.v" \
+                "$ROOT/rtl/uart/uart_rx.v" "$ROOT/rtl/uart/uart_apb.v"
+
+run sim_apb     bash -c "iverilog -g2012 -o '$OUT/apb.vvp' \
+                '$ROOT/rtl/uart/sync_fifo.v' '$ROOT/rtl/uart/baud_gen.v' '$ROOT/rtl/uart/uart_tx.v' \
+                '$ROOT/rtl/uart/uart_rx.v' '$ROOT/rtl/uart/uart_apb.v' '$ROOT/tb/block/uart_apb_tb.v' \
+                && vvp '$OUT/apb.vvp' | tee '$OUT/apb.out' | grep -q 'RESULT: PASS'"
+
 awk '/^RESULT:/ { n++; if ($2 == "PASS") p++; else f++ }
      END { printf "SMOKE: %d/%d passed\n", p, n; exit (f > 0) }' "$OUT/summary.log"
