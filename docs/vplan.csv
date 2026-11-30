@@ -7,8 +7,8 @@ FIFO-005,L2,Reset returns FIFO to empty with count 0,Directed,fifo_reset,cp_rese
 UART-001,L2,TX sends a correct 8N1 frame at the programmed baud,Directed + Random,uart_tx_basic (directed; div 1/2/3); uart_tx_rand TODO,cp_baud x cp_data,PARTIAL
 UART-002,L2,RX samples each bit at its centre using 16x oversampling,Directed,uart_rx_tb case A (6 frames; varied start phase; div 1/2/3); jitter test TODO,cp_sample_phase,PARTIAL
 UART-003,L2,RX receives correctly within a defined baud mismatch tolerance (value TBD),Random,uart_rx_baud_err,cp_baud_err,TODO
-UART-004,L2,Framing error flagged when stop bit is 0,Directed,uart_rx_tb case B (div 1/2/3),cp_frame_err,PASS
-UART-005,L2,Overrun flagged when a byte arrives with RX FIFO full,Directed,uart_rx_tb case D (div 1/2/3),cp_overrun,PASS
+UART-004,L2,Framing error flagged when stop bit is 0,Directed,uart_rx_tb (div 1/2/3),cp_frame_err,PASS
+UART-005,L2,Overrun flagged when a byte arrives with RX FIFO full,Directed,uart_rx_tb (div 1/2/3),cp_overrun,PASS
 UART-006,L2,Loopback mode returns transmitted data on RX,Random,uart_loopback_rand,cp_loopback,TODO
 UART-007,L2,Write to TXDATA while TX FIFO full is ignored,Directed,uart_tx_full,cp_tx_full,TODO
 UART-008,L1,RX input passes through a 2-flop synchronizer,Review + Lint,rtl review checklist,n/a,TODO
@@ -35,3 +35,7 @@ UART-019,L3,TX and RX frames carry exactly 8 data bits (formal frame-length coun
 UART-016,L2,RX ignores a glitch shorter than half a bit,Directed,uart_rx_tb case C (div 1/2/3),cp_glitch,PASS
 UART-017,L2,Bytes sent by TX are received unchanged and in order (block-level loopback),Directed,uart_loop_tb (div 1/2/3),n/a,PASS
 UART-018,L3,RX outcome pulses are mutually exclusive and only occur at the stop-bit centre,Formal,uart_rx.sby (prove),n/a (proved),PASS
+UART-016,L2,RX ignores a glitch shorter than half a bit,Directed,uart_rx_tb (div 1/2/3),cp_glitch,PASS
+UART-017,L2,Bytes sent by TX are received unchanged and in order (block-level loopback),Directed,uart_loop_tb (div 1/2/3),n/a,PASS
+UART-018,L3,RX outcome pulses are mutually exclusive and only occur at the stop-bit centre,Formal,uart_rx.sby (prove),n/a (proved),PASS
+UART-019,L3,TX and RX frames carry exactly 8 data bits (proved),Formal,uart_tx.sby and uart_rx.sby (prove),n/a (proved),PASS
