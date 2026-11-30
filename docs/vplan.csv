@@ -5,7 +5,7 @@ FIFO-003,L3,Read when empty is ignored and does not change count,Formal,fifo.sby
 FIFO-004,L2,Data leaves the FIFO in the order it entered,Directed + Random,fifo_basic (directed done; random TODO),cp_fill_level,PARTIAL
 FIFO-005,L2,Reset returns FIFO to empty with count 0,Directed,fifo_reset,cp_reset,TODO
 UART-001,L2,TX sends a correct 8N1 frame at the programmed baud,Directed + Random,uart_tx_basic (directed; div 1/2/3); uart_tx_rand TODO,cp_baud x cp_data,PARTIAL
-UART-002,L2,RX samples each bit at its centre using 16x oversampling,Directed,uart_rx_tb case A (6 frames, varied start phase; div 1/2/3); jitter test TODO,cp_sample_phase,PARTIAL
+UART-002,L2,RX samples each bit at its centre using 16x oversampling,Directed,uart_rx_tb case A (6 frames; varied start phase; div 1/2/3); jitter test TODO,cp_sample_phase,PARTIAL
 UART-003,L2,RX receives correctly within a defined baud mismatch tolerance (value TBD),Random,uart_rx_baud_err,cp_baud_err,TODO
 UART-004,L2,Framing error flagged when stop bit is 0,Directed,uart_rx_tb case B (div 1/2/3),cp_frame_err,PASS
 UART-005,L2,Overrun flagged when a byte arrives with RX FIFO full,Directed,uart_rx_tb case D (div 1/2/3),cp_overrun,PASS
