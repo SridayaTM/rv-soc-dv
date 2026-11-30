@@ -5,7 +5,8 @@ prove
 [options]
 bmc: mode bmc
 prove: mode prove
-depth 25
+bmc: depth 200
+prove: depth 25
 
 [engines]
 smtbmc yices
