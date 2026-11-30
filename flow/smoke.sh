@@ -43,5 +43,24 @@ done
 
 run formal_tx   bash -c "cd '$ROOT/tb/formal' && sby -f uart_tx.sby"
 
+# ---- UART: receiver and loopback ----
+run lint_rx     verilator --lint-only -Wall --top-module uart_rx  "$ROOT/rtl/uart/uart_rx.v"
+
+for d in 1 2 3; do
+    run sim_rx_div$d bash -c "iverilog -g2012 -Puart_rx_tb.DIV=$d -o '$OUT/rx$d.vvp' \
+        '$ROOT/rtl/uart/sync_fifo.v' '$ROOT/rtl/uart/baud_gen.v' '$ROOT/rtl/uart/uart_rx.v' \
+        '$ROOT/tb/block/uart_rx_tb.v' \
+        && vvp '$OUT/rx$d.vvp' | tee '$OUT/rx$d.out' | grep -q 'RESULT: PASS'"
+done
+
+for d in 1 2 3; do
+    run sim_loop_div$d bash -c "iverilog -g2012 -Puart_loop_tb.DIV=$d -o '$OUT/loop$d.vvp' \
+        '$ROOT/rtl/uart/sync_fifo.v' '$ROOT/rtl/uart/baud_gen.v' '$ROOT/rtl/uart/uart_tx.v' \
+        '$ROOT/rtl/uart/uart_rx.v' '$ROOT/tb/block/uart_loop_tb.v' \
+        && vvp '$OUT/loop$d.vvp' | tee '$OUT/loop$d.out' | grep -q 'RESULT: PASS'"
+done
+
+run formal_rx   bash -c "cd '$ROOT/tb/formal' && sby -f uart_rx.sby"
+
 awk '/^RESULT:/ { n++; if ($2 == "PASS") p++; else f++ }
      END { printf "SMOKE: %d/%d passed\n", p, n; exit (f > 0) }' "$OUT/summary.log"
