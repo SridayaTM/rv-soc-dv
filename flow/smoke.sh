@@ -72,5 +72,9 @@ run sim_apb     bash -c "iverilog -g2012 -o '$OUT/apb.vvp' \
                 '$ROOT/rtl/uart/uart_rx.v' '$ROOT/rtl/uart/uart_apb.v' '$ROOT/tb/block/uart_apb_tb.v' \
                 && vvp '$OUT/apb.vvp' | tee '$OUT/apb.out' | grep -q 'RESULT: PASS'"
 
+run cocotb_uart bash -c "cd '$ROOT/tb/block/cocotb_uart' && rm -rf sim_build results.xml \
+                         && SEED=$SEED ICARUS_BIN_DIR=/usr/bin make 2>&1 | tee '$OUT/cocotb_uart_raw.log' \
+                         | grep -q 'FAIL=0'"
+
 awk '/^RESULT:/ { n++; if ($2 == "PASS") p++; else f++ }
      END { printf "SMOKE: %d/%d passed\n", p, n; exit (f > 0) }' "$OUT/summary.log"
