@@ -1,0 +1,18 @@
+[tasks]
+bmc
+prove
+
+[options]
+bmc: mode bmc
+prove: mode prove
+depth 25
+
+[engines]
+smtbmc yices
+
+[script]
+read_verilog -formal uart_tx.v
+prep -top uart_tx
+
+[files]
+../../rtl/uart/uart_tx.v

@@ -15,6 +15,7 @@ run() {
     echo "RESULT: $st $name seed=$SEED time=$((end - start))s" | tee -a "$OUT/summary.log"
 }
 
+# ---- FIFO ----
 run lint_fifo   verilator --lint-only -Wall "$ROOT/rtl/uart/sync_fifo.v"
 
 run sim_fifo    bash -c "iverilog -g2012 -o '$OUT/fifo.vvp' '$ROOT/rtl/uart/sync_fifo.v' '$ROOT/tb/block/fifo_tb.v' \
@@ -25,6 +26,22 @@ run formal_fifo bash -c "cd '$ROOT/tb/formal' && sby -f fifo.sby"
 run cocotb_fifo bash -c "cd '$ROOT/tb/block/cocotb_fifo' && rm -rf sim_build results.xml \
                          && SEED=$SEED ICARUS_BIN_DIR=/usr/bin make 2>&1 | tee '$OUT/cocotb_raw.log' \
                          | grep -q 'FAIL=0'"
+
+# ---- UART: baud generator and transmitter ----
+run lint_baud   verilator --lint-only -Wall --top-module baud_gen "$ROOT/rtl/uart/baud_gen.v"
+run lint_tx     verilator --lint-only -Wall --top-module uart_tx  "$ROOT/rtl/uart/uart_tx.v"
+
+run sim_baud    bash -c "iverilog -g2012 -o '$OUT/baud.vvp' '$ROOT/rtl/uart/baud_gen.v' '$ROOT/tb/block/baud_gen_tb.v' \
+                         && vvp '$OUT/baud.vvp' | tee '$OUT/baud.out' | grep -q 'RESULT: PASS'"
+
+for d in 1 2 3; do
+    run sim_tx_div$d bash -c "iverilog -g2012 -Puart_tx_tb.DIV=$d -o '$OUT/tx$d.vvp' \
+        '$ROOT/rtl/uart/sync_fifo.v' '$ROOT/rtl/uart/baud_gen.v' '$ROOT/rtl/uart/uart_tx.v' \
+        '$ROOT/tb/block/uart_tx_tb.v' \
+        && vvp '$OUT/tx$d.vvp' | tee '$OUT/tx$d.out' | grep -q 'RESULT: PASS'"
+done
+
+run formal_tx   bash -c "cd '$ROOT/tb/formal' && sby -f uart_tx.sby"
 
 awk '/^RESULT:/ { n++; if ($2 == "PASS") p++; else f++ }
      END { printf "SMOKE: %d/%d passed\n", p, n; exit (f > 0) }' "$OUT/summary.log"
